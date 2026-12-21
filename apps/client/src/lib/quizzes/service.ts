@@ -1,7 +1,7 @@
 import { Quiz } from "./entity"
-import { http } from "$lib/shared/http/client"
+import { http } from "#lib/shared/http/client.ts"
 
-import type { CreateQuizDTO, QuizDTO, UpdateQuizDTO } from "$lib/quizzes/dtos"
+import type { CreateQuizDTO, QuizDTO, UpdateQuizDTO } from "#lib/quizzes/dtos.ts"
 
 class QuizzesService {
 	public list(courseId: string): Promise<Quiz[]> {

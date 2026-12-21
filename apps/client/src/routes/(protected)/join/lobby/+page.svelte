@@ -3,13 +3,12 @@
 	import { resolve } from "$app/paths"
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
-	import { quizzesService } from "$lib/quizzes/service"
-	import { attemptsService } from "$lib/attempts/service"
-	import { Play, TimerReset } from "lucide-svelte"
-	import { useQuery, useMutation, useQueryClient } from "$lib/shared/http/tanstack"
-
-	import Title from "$lib/shared/components/Title.svelte"
-	import CertaintyTableView from "$lib/quizzes/components/CertaintyTableView.svelte"
+	import { quizzesService } from "#lib/quizzes/service.ts"
+	import { attemptsService } from "#lib/attempts/service.ts"
+	import { Play, TimerReset } from "@lucide/svelte"
+	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
+	import Title from "#lib/shared/components/Title.svelte"
+	import CertaintyTableView from "#lib/quizzes/components/CertaintyTableView.svelte"
 
 	const joinCode = $derived.by(() => page.url.searchParams.get("joinCode") ?? "")
 
@@ -21,6 +20,7 @@
 
 	const hasCertaintyTable = $derived.by(() => {
 		if (!previewQuery.data) return false
+
 		return previewQuery.data.isCertaintyBased() && !!previewQuery.data.certaintyTable
 	})
 
@@ -51,7 +51,6 @@
 		}
 
 		update()
-
 		preAttemptTimerId = setInterval(update, 1000)
 	}
 
@@ -120,7 +119,11 @@
 		<div class={hasCertaintyTable ? "grid gap-6 lg:grid-cols-2" : "grid"}>
 			<div class="flex flex-col gap-1 text-sm leading-relaxed text-zinc-700">
 				<p class="m-0 mb-1 font-medium text-black">Antes de comenzar</p>
-				<p class="m-0">Inicio programado: {previewQuery.data.startsAt.toDisplay()}</p>
+
+				<p class="m-0">
+					Inicio programado: {previewQuery.data.startsAt.toDisplay()}
+				</p>
+
 				<p class="m-0">
 					Solo tienes un intento. Se entrega automáticamente al agotarse el tiempo.
 				</p>
@@ -135,9 +138,10 @@
 		</div>
 
 		<div class="flex flex-wrap items-center justify-between gap-3">
-			<a class="action-tab justify-center" href={resolve("/join")}>
+			<a class="action-tab justify-center" href={resolve("join")}>
 				<TimerReset size={16} /> Cambiar código
 			</a>
+
 			<button
 				class="btn-primary flex items-center gap-1.5"
 				type="button"

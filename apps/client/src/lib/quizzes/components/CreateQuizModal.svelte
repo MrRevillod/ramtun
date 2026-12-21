@@ -1,21 +1,25 @@
 <script lang="ts">
 	import type * as v from "valibot"
 	import type { SubmitEventHandler } from "@formisch/svelte"
-	import type { CertaintyTableDTO, CreateQuizDTO, CreateQuizDTOSchema } from "$lib/quizzes/dtos"
+	import type {
+		CertaintyTableDTO,
+		CreateQuizDTO,
+		CreateQuizDTOSchema,
+	} from "#lib/quizzes/dtos.ts"
 
 	import { toast } from "svelte-sonner"
-	import { Plus, X } from "lucide-svelte"
+	import { Plus, X } from "@lucide/svelte"
 	import { untrack } from "svelte"
 	import { fade, scale } from "svelte/transition"
 	import { getInput, setInput } from "@formisch/svelte"
-	import { queryClient, useMutation } from "$lib/shared/http/tanstack"
+	import { queryClient, useMutation } from "#lib/shared/http/tanstack.ts"
 	import { createForm, Field, Form, reset } from "@formisch/svelte"
 
 	import { quizzesService } from "../service"
-	import { CertaintyValue } from "$lib/shared/value-objects/certainty.value"
-	import { createQuizDTOSchema } from "$lib/quizzes/dtos"
+	import { CertaintyValue } from "#lib/shared/value-objects/certainty.value.ts"
+	import { createQuizDTOSchema } from "#lib/quizzes/dtos.ts"
 
-	import BankSelector from "$lib/quizzes/components/BankSelector.svelte"
+	import BankSelector from "#lib/quizzes/components/BankSelector.svelte"
 
 	interface CreateQuizModalProps {
 		open: boolean
@@ -358,9 +362,9 @@
 				{/if}
 
 				<div class="flex justify-end gap-2">
-					<button class="btn-tertiary" type="button" onclick={modalOnClose}
-						>Cancelar</button
-					>
+					<button class="btn-tertiary" type="button" onclick={modalOnClose}>
+						Cancelar
+					</button>
 					<button
 						class="btn-primary flex items-center gap-1.5"
 						type="submit"

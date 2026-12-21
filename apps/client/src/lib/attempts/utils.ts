@@ -1,5 +1,5 @@
-import type { AnswerState, AttemptQuestion } from "$lib/attempts/dtos"
-import type { QuizKindDTO } from "$lib/quizzes/dtos"
+import type { AnswerState, AttemptQuestion } from "#lib/attempts/dtos.ts"
+import type { QuizKindDTO } from "#lib/quizzes/dtos.ts"
 
 export const isAnswered = (answer?: AnswerState | null) => answer?.answerIndex !== undefined
 

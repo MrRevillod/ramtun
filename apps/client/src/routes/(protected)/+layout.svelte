@@ -5,16 +5,16 @@
 	import { page } from "$app/state"
 	import { toast } from "svelte-sonner"
 	import { onMount } from "svelte"
-	import { authStore } from "$lib/auth/store.svelte"
-	import { useMutation, useQuery } from "$lib/shared/http/tanstack"
-	import { authService } from "$lib/auth/service"
-	import { DoorOpen, Layers, ClipboardList, LogOut } from "lucide-svelte"
+	import { authStore } from "#lib/auth/store.svelte.ts"
+	import { useMutation, useQuery } from "#lib/shared/http/tanstack.ts"
+	import { authService } from "#lib/auth/service.ts"
+	import { DoorOpen, Layers, ClipboardList, LogOut } from "@lucide/svelte"
 	import {
 		connectAttemptsSocket,
 		disconnectAttemptsSocket,
-	} from "$lib/shared/socket/attempts.socket"
-	import { attemptsService } from "$lib/attempts/service"
-	import ThemeToggle from "$lib/shared/components/ThemeToggle.svelte"
+	} from "#lib/shared/socket/attempts.socket.ts"
+	import { attemptsService } from "#lib/attempts/service.ts"
+	import ThemeToggle from "#lib/shared/components/ThemeToggle.svelte"
 
 	let { data, children }: LayoutProps = $props()
 

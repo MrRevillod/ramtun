@@ -1,20 +1,17 @@
 <script lang="ts">
-	import type { CreateQuestionBankInput } from "$lib/banks/banks.dtos"
-
+	import type { CreateQuestionBankInput } from "#lib/banks/banks.dtos.ts"
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
 	import { resolve } from "$app/paths"
-	import { DateValue } from "$lib/shared/value-objects/date.value"
-	import { Download, Plus, Trash2 } from "lucide-svelte"
-	import { banksService } from "$lib/banks/banks.service"
-	import { exportBankMarkdown } from "$lib/banks/utils"
-	import { useQuery, useMutation, useQueryClient } from "$lib/shared/http/tanstack"
-
-	import BankUploadModal from "$lib/banks/components/BankUploadModal.svelte"
-	import ConfirmActionModal from "$lib/shared/components/ConfirmActionModal.svelte"
+	import { DateValue } from "#lib/shared/value-objects/date.value.ts"
+	import { Download, Plus, Trash2 } from "@lucide/svelte"
+	import { banksService } from "#lib/banks/banks.service.ts"
+	import { exportBankMarkdown } from "#lib/banks/utils.ts"
+	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
+	import BankUploadModal from "#lib/banks/components/BankUploadModal.svelte"
+	import ConfirmActionModal from "#lib/shared/components/ConfirmActionModal.svelte"
 
 	let { data } = $props()
-
 	const queryClient = useQueryClient()
 
 	const banksQuery = useQuery(() => ({
@@ -67,8 +64,7 @@
 				type="button"
 				onclick={() => (showCreateModal = true)}
 			>
-				<Plus size={16} aria-hidden="true" />
-				Nuevo banco
+				<Plus size={16} aria-hidden="true" /> Nuevo banco
 			</button>
 		</div>
 	</header>
@@ -92,10 +88,10 @@
 						class="panel-surface flex cursor-pointer items-center justify-between gap-3 p-4"
 						role="button"
 						tabindex="0"
-						onclick={() => goto(resolve(`/courses/${data.courseId}/banks/${bank.id}`))}
+						onclick={() => goto(resolve(`courses/${data.courseId}/banks/${bank.id}`))}
 						onkeydown={(e) => {
 							if (e.key === "Enter")
-								goto(resolve(`/courses/${data.courseId}/banks/${bank.id}`))
+								goto(resolve(`courses/${data.courseId}/banks/${bank.id}`))
 						}}
 					>
 						<div class="min-w-0">
@@ -149,13 +145,13 @@
 							<tr
 								class="row-hover table-row cursor-pointer"
 								onclick={() =>
-									goto(resolve(`/courses/${data.courseId}/banks/${bank.id}`))}
+									goto(resolve(`courses/${data.courseId}/banks/${bank.id}`))}
 							>
 								<td class="px-3 py-2 text-zinc-900">{bank.name}</td>
 								<td class="px-3 py-2 text-zinc-700">{bank.questions.length}</td>
-								<td class="px-3 py-2 text-zinc-700"
-									>{DateValue.format(bank.created_at ?? bank.createdAt ?? "")}</td
-								>
+								<td class="px-3 py-2 text-zinc-700">
+									{DateValue.format(bank.created_at ?? bank.createdAt ?? "")}
+								</td>
 								<td class="px-3 py-2">
 									<div class="flex items-center gap-1">
 										<button

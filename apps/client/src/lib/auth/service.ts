@@ -1,10 +1,10 @@
-import type { UserDTO } from "$lib/users/dtos"
+import type { UserDTO } from "#lib/users/dtos.ts"
 import type { LoginDTO } from "./dtos"
 
-import { User } from "$lib/users/entity"
-import { http } from "$lib/shared/http/client"
-import { authStore } from "$lib/auth/store.svelte"
-import { inlineTryAsync } from "$lib/shared/try"
+import { User } from "#lib/users/entity.ts"
+import { http } from "#lib/shared/http/client.ts"
+import { authStore } from "#lib/auth/store.svelte.ts"
+import { inlineTryAsync } from "#lib/shared/try.ts"
 
 class AuthService {
 	private bootstrapPromise: Promise<void> | null = null

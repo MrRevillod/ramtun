@@ -1,4 +1,4 @@
-import { RoleValue } from "$lib/shared/value-objects/role.value"
+import { RoleValue } from "#lib/shared/value-objects/role.value.ts"
 
 import type { UserDTO } from "./dtos"
 

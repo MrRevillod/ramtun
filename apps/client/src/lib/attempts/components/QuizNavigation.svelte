@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, Send } from "lucide-svelte"
+	import { ArrowRight, Send } from "@lucide/svelte"
 
 	interface QuizNavigationProps {
 		currentIndex: number

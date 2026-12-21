@@ -1,6 +1,6 @@
 import * as v from "valibot"
 
-import type { CourseDTO } from "$lib/courses/dtos"
+import type { CourseDTO } from "#lib/courses/dtos.ts"
 
 // Quiz view DTOs ------------------------------------------------------
 

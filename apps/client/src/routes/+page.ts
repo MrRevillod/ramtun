@@ -1,8 +1,8 @@
 import { redirect } from "@sveltejs/kit"
 
-import { authService } from "$lib/auth/service"
-import { authStore } from "$lib/auth/store.svelte"
-import { coursesService } from "$lib/courses/service"
+import { authService } from "#lib/auth/service.ts"
+import { authStore } from "#lib/auth/store.svelte.ts"
+import { coursesService } from "#lib/courses/service.ts"
 
 export const load = async () => {
 	await authService.bootstrapSession()

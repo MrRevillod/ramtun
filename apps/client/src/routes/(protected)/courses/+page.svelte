@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { Course } from "$lib/courses/entity"
+	import type { Course } from "#lib/courses/entity.ts"
 
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
-	import { authStore } from "$lib/auth/store.svelte"
-	import { Plus, Users, Trash2 } from "lucide-svelte"
-	import { coursesService } from "$lib/courses/service"
-	import { useQuery, useMutation, useQueryClient } from "$lib/shared/http/tanstack"
+	import { authStore } from "#lib/auth/store.svelte.ts"
+	import { Plus, Users, Trash2 } from "@lucide/svelte"
+	import { coursesService } from "#lib/courses/service.ts"
+	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
 
-	import CreateCourseModal from "$lib/courses/components/CreateCourseModal.svelte"
-	import ConfirmActionModal from "$lib/shared/components/ConfirmActionModal.svelte"
+	import CreateCourseModal from "#lib/courses/components/CreateCourseModal.svelte"
+	import ConfirmActionModal from "#lib/shared/components/ConfirmActionModal.svelte"
 
 	let showCreateModal = $state(false)
 	let courseToDelete = $state<Course | null>(null)

@@ -1,6 +1,6 @@
 import type { AddCourseMemberDTO, CourseDTO, CourseMemberDTO, CreateCourseDTO } from "./dtos"
 
-import { http } from "$lib/shared/http/client"
+import { http } from "#lib/shared/http/client.ts"
 import { Course, CourseMember } from "./entity"
 
 class CoursesService {

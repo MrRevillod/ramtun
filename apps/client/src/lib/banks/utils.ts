@@ -1,5 +1,5 @@
-import type { QuestionBank } from "$lib/banks/banks.dtos"
-import { bankToMarkdown } from "$lib/banks/markdown"
+import type { QuestionBank } from "#lib/banks/banks.dtos.ts"
+import { bankToMarkdown } from "#lib/banks/markdown.ts"
 
 type QuestionExport = {
 	prompt: string

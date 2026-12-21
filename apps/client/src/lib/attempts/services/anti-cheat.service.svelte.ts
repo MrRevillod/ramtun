@@ -1,5 +1,5 @@
-import type { WarningType } from "$lib/attempts/dtos"
-import { attemptsService } from "$lib/attempts/service"
+import type { WarningType } from "#lib/attempts/dtos.ts"
+import { attemptsService } from "#lib/attempts/service.ts"
 
 type WarningHandler = (type: WarningType, details: string) => void
 

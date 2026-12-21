@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { JoinCodeDTOSchema } from "$lib/quizzes/dtos"
+	import type { JoinCodeDTOSchema } from "#lib/quizzes/dtos.ts"
 	import type { SubmitEventHandler } from "@formisch/svelte"
 
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
-	import { Search } from "lucide-svelte"
-	import { useMutation } from "$lib/shared/http/tanstack"
-	import { quizzesService } from "$lib/quizzes/service"
-	import { joinCodeDTOSchema } from "$lib/quizzes/dtos"
+	import { Search } from "@lucide/svelte"
+	import { useMutation } from "#lib/shared/http/tanstack.ts"
+	import { quizzesService } from "#lib/quizzes/service.ts"
+	import { joinCodeDTOSchema } from "#lib/quizzes/dtos.ts"
 	import { createForm, Field, Form, reset } from "@formisch/svelte"
 
 	const form = createForm({

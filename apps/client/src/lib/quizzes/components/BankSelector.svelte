@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { useQuery } from "$lib/shared/http/tanstack"
-	import { banksService } from "$lib/banks/banks.service"
-	import { ChevronDown, Search } from "lucide-svelte"
+	import { useQuery } from "#lib/shared/http/tanstack.ts"
+	import { banksService } from "#lib/banks/banks.service.ts"
+	import { ChevronDown, Search } from "@lucide/svelte"
 
 	interface BankSelectorProps {
 		courseId: string

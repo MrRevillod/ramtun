@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, ChevronRight } from "lucide-svelte"
+	import { Check, ChevronRight } from "@lucide/svelte"
 
 	interface BreadcrumbMenuProps {
 		label: string

@@ -1,7 +1,7 @@
 import type { UserDTO, UserRoleDTO } from "./dtos"
 
-import { User } from "$lib/users/entity"
-import { http } from "$lib/shared/http/client"
+import { User } from "#lib/users/entity.ts"
+import { http } from "#lib/shared/http/client.ts"
 
 class UsersService {
 	public listUsers(params?: { search?: string; roles?: string }): Promise<User[]> {

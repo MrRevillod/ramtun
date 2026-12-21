@@ -1,4 +1,4 @@
-import type { QuestionInput } from "$lib/banks/banks.dtos"
+import type { QuestionInput } from "#lib/banks/banks.dtos.ts"
 
 export type ParsedBank = {
 	name: string

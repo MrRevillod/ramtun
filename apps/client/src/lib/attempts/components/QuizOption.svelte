@@ -5,7 +5,7 @@
 		onclick: () => void
 	}
 
-	import Markdown from "$lib/shared/components/Markdown.svelte"
+	import Markdown from "#lib/shared/components/Markdown.svelte"
 
 	let { text, isSelected, onclick }: QuizOptionProps = $props()
 </script>

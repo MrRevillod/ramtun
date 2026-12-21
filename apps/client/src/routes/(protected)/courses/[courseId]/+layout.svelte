@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state"
-	import { courseSections } from "$lib/courses/sections"
-	import Title from "$lib/shared/components/Title.svelte"
+	import { courseSections } from "#lib/courses/sections.ts"
+	import Title from "#lib/shared/components/Title.svelte"
 
 	let { children, data } = $props()
 

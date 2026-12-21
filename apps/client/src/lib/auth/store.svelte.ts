@@ -1,4 +1,4 @@
-import type { User } from "$lib/users/entity"
+import type { User } from "#lib/users/entity.ts"
 
 class AuthStore {
 	user = $state<User | null>(null)

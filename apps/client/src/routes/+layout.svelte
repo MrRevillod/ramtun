@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from "svelte"
 	import { Toaster } from "svelte-sonner"
-	import { queryClient } from "$lib/shared/http/tanstack"
-	import { themeStore } from "$lib/shared/theme.svelte"
+	import { queryClient } from "#lib/shared/http/tanstack.ts"
+	import { themeStore } from "#lib/shared/theme.svelte.ts"
 	import { QueryClientProvider } from "@tanstack/svelte-query"
 	import "katex/dist/katex.min.css"
 

@@ -1,15 +1,15 @@
 <script lang="ts">
 	import type { SubmitEventHandler } from "@formisch/svelte"
-	import type { AddCourseMemberDTO, AddCourseMemberDTOSchema } from "$lib/courses/dtos"
+	import type { AddCourseMemberDTO, AddCourseMemberDTOSchema } from "#lib/courses/dtos.ts"
 
 	import { toast } from "svelte-sonner"
-	import { Plus, X } from "lucide-svelte"
+	import { Plus, X } from "@lucide/svelte"
 	import { fade, scale } from "svelte/transition"
-	import { usersService } from "$lib/users/service"
+	import { usersService } from "#lib/users/service.ts"
 	import { coursesService } from "../service"
-	import { addCourseMemberDTOSchema } from "$lib/courses/dtos"
+	import { addCourseMemberDTOSchema } from "#lib/courses/dtos.ts"
 	import { createForm, Field, Form, reset } from "@formisch/svelte"
-	import { queryClient, useMutation, useQuery } from "$lib/shared/http/tanstack"
+	import { queryClient, useMutation, useQuery } from "#lib/shared/http/tanstack.ts"
 
 	interface AddMemberModalProps {
 		open: boolean
