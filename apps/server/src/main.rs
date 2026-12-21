@@ -5,7 +5,6 @@ mod auth;
 mod authz;
 mod banks;
 mod courses;
-mod logger;
 mod quizzes;
 mod shared;
 mod users;
@@ -19,12 +18,11 @@ use quizzes::QuizzesModule;
 use shared::SharedModule;
 use users::UsersModule;
 
-use logger::LoggerLayer;
 use sword::prelude::*;
 
 #[sword::main]
-async fn main() {
-	let app = Application::builder()
+async fn main() -> Result<(), Error> {
+	let app = Application::builder()?
 		.with_module::<AuthModule>()
 		.with_module::<AuthzModule>()
 		.with_module::<QuestionBankModule>()
@@ -33,8 +31,7 @@ async fn main() {
 		.with_module::<QuizzesModule>()
 		.with_module::<SharedModule>()
 		.with_module::<AttemptsModule>()
-		.with_layer(LoggerLayer())
-		.build();
+		.build()?;
 
-	app.run().await;
+	app.run().await
 }

@@ -20,7 +20,7 @@ impl OnRequestWithConfig<AuthzAction> for AuthzGuard {
 		let path = req.uri();
 
 		let claims = req
-			.extensions
+			.extensions()
 			.get::<SessionClaims>()
 			.cloned()
 			.ok_or_else(|| {
@@ -58,7 +58,7 @@ impl OnRequestWithConfig<AuthzAction> for AuthzGuard {
 			"AuthzGuard accepted"
 		);
 
-		req.extensions.insert::<User>(user);
+		req.extensions_mut().insert::<User>(user);
 
 		req.next().await
 	}
