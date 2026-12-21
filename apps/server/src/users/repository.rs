@@ -22,15 +22,6 @@ impl UserRepository {
 		Ok(result)
 	}
 
-	pub async fn find_by_email(&self, email: &str) -> AppResult<Option<User>> {
-		let result = sqlx::query_as::<_, User>("SELECT * FROM users WHERE email = $1")
-			.bind(email)
-			.fetch_optional(self.db.get_pool())
-			.await?;
-
-		Ok(result)
-	}
-
 	pub async fn find_by_username(&self, username: &str) -> AppResult<Option<User>> {
 		let result = sqlx::query_as::<_, User>("SELECT * FROM users WHERE username = $1")
 			.bind(username)

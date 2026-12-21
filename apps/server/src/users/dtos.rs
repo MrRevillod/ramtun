@@ -17,12 +17,6 @@ pub struct UpdateUserRoleDto {
 	pub role: ManageableUserRole,
 }
 
-#[derive(Debug, Deserialize, Validate)]
-pub struct UpdatePasswordDto {
-	pub email: String,
-	pub password: String,
-}
-
 #[derive(Debug, Default, Deserialize)]
 pub struct SearchUsersQuery {
 	pub search: Option<String>,

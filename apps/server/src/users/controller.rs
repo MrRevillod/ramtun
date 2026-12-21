@@ -58,24 +58,4 @@ impl UsersController {
 
 		Ok(JsonResponse::Ok())
 	}
-
-	#[patch("/ldap-password-sync")]
-	pub async fn patch_user_password(&self, req: Request) -> WebResult {
-		let input = req.body_validator::<UpdatePasswordDto>()?;
-
-		let provided_api_key = req
-			.headers()
-			.get("Authorization")
-			.and_then(|v| v.to_str().ok())
-			.and_then(|v| v.split(" ").collect::<Vec<&str>>().get(1).cloned())
-			.ok_or_else(JsonResponse::Unauthorized)?;
-
-		if provided_api_key != self.auth_config.password_sync_api_key {
-			return Err(JsonResponse::Unauthorized());
-		}
-
-		self.users.update_password(input).await?;
-
-		Ok(JsonResponse::Ok())
-	}
 }

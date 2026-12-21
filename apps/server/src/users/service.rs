@@ -55,18 +55,4 @@ impl UsersService {
 
 		Ok(())
 	}
-
-	pub async fn update_password(&self, input: UpdatePasswordDto) -> AppResult<()> {
-		let mut target = self
-			.users
-			.find_by_email(&input.email)
-			.await?
-			.ok_or(UsersError::UserNotFound)?;
-
-		target.password_hash = self.hasher.hash(&input.password).await?;
-
-		self.users.save(&target).await?;
-
-		Ok(())
-	}
 }

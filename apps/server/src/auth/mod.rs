@@ -26,7 +26,6 @@ pub struct AuthConfig {
 	pub access_exp_minutes: i64,
 	pub refresh_exp_days: i64,
 	pub jwt_secret: String,
-	pub password_sync_api_key: String,
 }
 
 pub struct AuthModule;
