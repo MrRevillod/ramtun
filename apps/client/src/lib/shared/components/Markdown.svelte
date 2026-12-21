@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { renderMarkdown, renderMarkdownInline } from "$lib/shared/markdown"
+	import { renderMarkdown, renderMarkdownInline } from "#lib/shared/markdown.ts"
 
 	// `inline` produce HTML sin bloques dentro de un span raíz, válido en button o label.
 	let { content, inline = false }: { content: string; inline?: boolean } = $props()

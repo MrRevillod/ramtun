@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { CourseMember } from "$lib/courses/entity"
+	import type { CourseMember } from "#lib/courses/entity.ts"
 
 	import { toast } from "svelte-sonner"
-	import { authStore } from "$lib/auth/store.svelte"
-	import { RoleValue } from "$lib/shared/value-objects/role.value"
-	import { Plus, Trash2 } from "lucide-svelte"
-	import { coursesService } from "$lib/courses/service"
-	import { useQuery, useMutation, useQueryClient } from "$lib/shared/http/tanstack"
+	import { authStore } from "#lib/auth/store.svelte.ts"
+	import { RoleValue } from "#lib/shared/value-objects/role.value.ts"
+	import { Plus, Trash2 } from "@lucide/svelte"
+	import { coursesService } from "#lib/courses/service.ts"
+	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
 
-	import AddMemberModal from "$lib/courses/components/AddMemberModal.svelte"
-	import ConfirmActionModal from "$lib/shared/components/ConfirmActionModal.svelte"
+	import AddMemberModal from "#lib/courses/components/AddMemberModal.svelte"
+	import ConfirmActionModal from "#lib/shared/components/ConfirmActionModal.svelte"
 
 	let { data } = $props()
 
@@ -109,13 +109,13 @@
 					<tbody>
 						{#each membersQuery.data as member (member.userId)}
 							<tr class="table-row">
-								<td class="px-3 py-2 font-medium text-zinc-900"
-									>{member.username}</td
-								>
+								<td class="px-3 py-2 font-medium text-zinc-900">
+									{member.username}
+								</td>
 								<td class="px-3 py-2 text-zinc-800">{member.name}</td>
-								<td class="px-3 py-2 text-zinc-700"
-									>{RoleValue.format(member.role)}</td
-								>
+								<td class="px-3 py-2 text-zinc-700">
+									{RoleValue.format(member.role)}
+								</td>
 								<td class="px-3 py-2">
 									{#if member.userId !== authStore.user?.id}
 										<button

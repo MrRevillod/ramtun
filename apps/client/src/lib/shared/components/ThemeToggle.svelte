@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Moon, Sun } from "lucide-svelte"
-	import { themeStore } from "$lib/shared/theme.svelte"
+	import { Moon, Sun } from "@lucide/svelte"
+	import { themeStore } from "#lib/shared/theme.svelte.ts"
 
 	const isDark = $derived(themeStore.current === "dark")
 </script>

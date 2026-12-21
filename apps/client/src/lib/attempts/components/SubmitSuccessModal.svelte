@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fade } from "svelte/transition"
-	import { CircleCheck } from "lucide-svelte"
+	import { CircleCheck } from "@lucide/svelte"
 
 	interface SubmitSuccessModalProps {
 		open: boolean

@@ -17,14 +17,14 @@
 </script>
 
 <script lang="ts">
-	import { Plus, Trash2 } from "lucide-svelte"
+	import { Plus, Trash2 } from "@lucide/svelte"
 	import { SvelteSet } from "svelte/reactivity"
 	import {
 		MAX_OPTIONS_PER_QUESTION,
 		MAX_QUESTIONS_PER_BANK,
 		MIN_OPTIONS_PER_QUESTION,
-	} from "$lib/banks/banks.dtos"
-	import Markdown from "$lib/shared/components/Markdown.svelte"
+	} from "#lib/banks/banks.dtos.ts"
+	import Markdown from "#lib/shared/components/Markdown.svelte"
 
 	interface BankQuestionsEditorProps {
 		questions: DraftQuestion[]
@@ -130,9 +130,9 @@
 										{#if option.trim()}
 											<Markdown content={option} inline />
 										{:else}
-											<span class="empty-preview"
-												>Opción {optionIndex + 1} vacía</span
-											>
+											<span class="empty-preview">
+												Opción {optionIndex + 1} vacía
+											</span>
 										{/if}
 									</span>
 									{#if correct}
@@ -159,16 +159,15 @@
 						<textarea
 							class="input-base field-sizing-content min-h-16 resize-none font-mono"
 							bind:value={question.prompt}
-							placeholder="Escribe el enunciado en Markdown..."
-						></textarea>
+							placeholder="Escribe el enunciado en Markdown..."></textarea>
 					</label>
 
 					<fieldset class="m-0 grid gap-2.5 border-0 p-0">
 						<div class="flex min-h-8 items-center justify-between gap-3">
 							<legend class="section-title float-left p-0">
-								Opciones <span class="section-hint"
-									>Marca la respuesta correcta</span
-								>
+								Opciones <span class="section-hint">
+									Marca la respuesta correcta
+								</span>
 							</legend>
 							<button
 								class="btn-tertiary btn-sm shrink-0"
@@ -219,8 +218,7 @@
 						<textarea
 							class="input-base field-sizing-content min-h-16 resize-none font-mono"
 							bind:value={question.justification}
-							placeholder="Explica por qué la respuesta correcta lo es..."
-						></textarea>
+							placeholder="Explica por qué la respuesta correcta lo es..."></textarea>
 					</label>
 				</div>
 			{/if}

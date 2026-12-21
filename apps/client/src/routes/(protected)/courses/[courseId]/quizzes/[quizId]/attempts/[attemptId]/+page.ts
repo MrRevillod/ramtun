@@ -1,4 +1,4 @@
-import { quizzesService } from "$lib/quizzes/service"
+import { quizzesService } from "#lib/quizzes/service.ts"
 import type { PageLoad } from "./$types"
 
 export const load: PageLoad = async ({ params }) => {

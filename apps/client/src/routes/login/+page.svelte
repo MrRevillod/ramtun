@@ -1,14 +1,14 @@
 <script lang="ts">
 	import type { SubmitEventHandler } from "@formisch/svelte"
-	import type { LoginDTO, LoginDTOSchema } from "$lib/auth/dtos"
+	import type { LoginDTO, LoginDTOSchema } from "#lib/auth/dtos.ts"
 
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
-	import { LogIn } from "lucide-svelte"
-	import { authStore } from "$lib/auth/store.svelte"
-	import { authService } from "$lib/auth/service"
-	import { useMutation } from "$lib/shared/http/tanstack"
-	import { loginDTOSchema } from "$lib/auth/dtos"
+	import { LogIn } from "@lucide/svelte"
+	import { authStore } from "#lib/auth/store.svelte.ts"
+	import { authService } from "#lib/auth/service.ts"
+	import { useMutation } from "#lib/shared/http/tanstack.ts"
+	import { loginDTOSchema } from "#lib/auth/dtos.ts"
 	import { createForm, Field, Form } from "@formisch/svelte"
 
 	const form = createForm({

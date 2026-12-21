@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Copy, Check } from "lucide-svelte"
-	import { inlineTryAsync } from "$lib/shared/try"
+	import { Copy, Check } from "@lucide/svelte"
+	import { inlineTryAsync } from "#lib/shared/try.ts"
 
 	interface CodeBlockProps {
 		code: string

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { toast } from "svelte-sonner"
-	import { Save, X } from "lucide-svelte"
+	import { Save, X } from "@lucide/svelte"
 	import { fade, scale } from "svelte/transition"
-	import { queryClient, useMutation } from "$lib/shared/http/tanstack"
+	import { queryClient, useMutation } from "#lib/shared/http/tanstack.ts"
 
 	import { quizzesService } from "../service"
-	import { CertaintyValue } from "$lib/shared/value-objects/certainty.value"
+	import { CertaintyValue } from "#lib/shared/value-objects/certainty.value.ts"
 
 	import type { Quiz } from "../entity"
 	import type { CertaintyTableDTO, UpdateQuizDTO } from "../dtos"

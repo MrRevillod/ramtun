@@ -1,20 +1,20 @@
 <script lang="ts">
-	import type { AnswerState, CertaintyLevel, WarningType } from "$lib/attempts/dtos"
+	import type { AnswerState, CertaintyLevel, WarningType } from "#lib/attempts/dtos.ts"
 
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
 	import { onDestroy } from "svelte"
-	import { attemptsService } from "$lib/attempts/service"
-	import { createAntiCheat } from "$lib/attempts/services/anti-cheat.service.svelte"
-	import { useMutation, useQuery, useQueryClient } from "$lib/shared/http/tanstack"
+	import { attemptsService } from "#lib/attempts/service.ts"
+	import { createAntiCheat } from "#lib/attempts/services/anti-cheat.service.svelte.ts"
+	import { useMutation, useQuery, useQueryClient } from "#lib/shared/http/tanstack.ts"
 
-	import ProgressBar from "$lib/attempts/components/ProgressBar.svelte"
-	import QuizTimer from "$lib/attempts/components/QuizTimer.svelte"
-	import QuizOption from "$lib/attempts/components/QuizOption.svelte"
-	import CertaintySelector from "$lib/attempts/components/CertaintySelector.svelte"
-	import QuizNavigation from "$lib/attempts/components/QuizNavigation.svelte"
-	import SubmitSuccessModal from "$lib/attempts/components/SubmitSuccessModal.svelte"
-	import Markdown from "$lib/shared/components/Markdown.svelte"
+	import ProgressBar from "#lib/attempts/components/ProgressBar.svelte"
+	import QuizTimer from "#lib/attempts/components/QuizTimer.svelte"
+	import QuizOption from "#lib/attempts/components/QuizOption.svelte"
+	import CertaintySelector from "#lib/attempts/components/CertaintySelector.svelte"
+	import QuizNavigation from "#lib/attempts/components/QuizNavigation.svelte"
+	import SubmitSuccessModal from "#lib/attempts/components/SubmitSuccessModal.svelte"
+	import Markdown from "#lib/shared/components/Markdown.svelte"
 
 	let { data } = $props()
 
@@ -290,7 +290,7 @@
 				isPending={submitMutation.isPending}
 				{autoSubmitting}
 				onnavigate={async (index) => {
-					const currentQuestionId = attemptQuery.data!.questions[currentIndex].id
+					const currentQuestionId = attemptQuery.data.questions[currentIndex].id
 					const currentAns = answers[currentQuestionId]
 					if (!isAnswered(currentAns)) {
 						toast.error("Debes seleccionar una alternativa antes de continuar.")

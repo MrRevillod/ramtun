@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { AttemptResult } from "$lib/attempts/dtos"
+	import type { AttemptResult } from "#lib/attempts/dtos.ts"
 
 	import { goto } from "$app/navigation"
 	import { page } from "$app/state"
 	import { onMount } from "svelte"
 
-	import AttemptResultReview from "$lib/attempts/components/AttemptResultReview.svelte"
+	import AttemptResultReview from "#lib/attempts/components/AttemptResultReview.svelte"
 
 	let result = (page.state as { results?: AttemptResult })?.results
 

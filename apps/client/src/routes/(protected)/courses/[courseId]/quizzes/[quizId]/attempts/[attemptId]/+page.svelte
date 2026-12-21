@@ -1,23 +1,22 @@
 <script lang="ts">
-	import { ArrowLeft, FileText, Shield } from "lucide-svelte"
-	import { AlertTriangle, AlertOctagon, ShieldOff, Info } from "lucide-svelte"
-	import { useQuery } from "$lib/shared/http/tanstack"
+	import { ArrowLeft, FileText, Shield } from "@lucide/svelte"
+	import { AlertTriangle, AlertOctagon, ShieldOff, Info } from "@lucide/svelte"
+	import { useQuery } from "#lib/shared/http/tanstack.ts"
 	import { resolve } from "$app/paths"
-	import { attemptsService } from "$lib/attempts/service"
-	import { onAttemptWarning, onAttemptsSubmit } from "$lib/shared/socket/attempts.socket"
-	import { DateValue } from "$lib/shared/value-objects/date.value"
-	import PageHeader from "$lib/shared/components/PageHeader.svelte"
-	import AttemptResultReview from "$lib/attempts/components/AttemptResultReview.svelte"
+	import { attemptsService } from "#lib/attempts/service.ts"
+	import { onAttemptWarning, onAttemptsSubmit } from "#lib/shared/socket/attempts.socket.ts"
+	import { DateValue } from "#lib/shared/value-objects/date.value.ts"
+	import PageHeader from "#lib/shared/components/PageHeader.svelte"
+	import AttemptResultReview from "#lib/attempts/components/AttemptResultReview.svelte"
 	import {
 		WARNING_LABELS,
 		WARNING_SEVERITY,
 		SEVERITY_GROUPS,
 		type WarningType,
 		type SeverityLevel,
-	} from "$lib/attempts/dtos"
+	} from "#lib/attempts/dtos.ts"
 
 	let { data } = $props()
-
 	let activeTab = $state<"results" | "supervision">("results")
 
 	const warningsQuery = useQuery(() => ({
@@ -97,6 +96,7 @@
 			const s = WARNING_SEVERITY[w.warningType]
 			if (s) counts[s]++
 		}
+
 		return counts
 	})
 
@@ -135,10 +135,9 @@
 		</button>
 		<a
 			class="action-tab shrink-0 justify-center"
-			href={resolve(`/courses/${data.courseId}/quizzes/${data.quizId}/attempts`)}
+			href={resolve(`courses/${data.courseId}/quizzes/${data.quizId}/attempts`)}
 		>
-			<ArrowLeft size={16} aria-hidden="true" />
-			Volver
+			<ArrowLeft size={16} aria-hidden="true" /> Volver
 		</a>
 	</PageHeader>
 

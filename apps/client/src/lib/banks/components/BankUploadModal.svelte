@@ -1,21 +1,21 @@
 <script lang="ts">
 	import * as v from "valibot"
 	import type { CreateMutationResult } from "@tanstack/svelte-query"
-	import type { CreateQuestionBankInput } from "$lib/banks/banks.dtos"
-	import type { ApiResponse } from "$lib/shared/http/response"
+	import type { CreateQuestionBankInput } from "#lib/banks/banks.dtos.ts"
+	import type { ApiResponse } from "#lib/shared/http/response.ts"
 	import type { SubmitEventHandler } from "@formisch/svelte"
-	import type { QuestionInput } from "$lib/banks/banks.dtos"
-	import type { ParsedBank } from "$lib/banks/markdown"
+	import type { QuestionInput } from "#lib/banks/banks.dtos.ts"
+	import type { ParsedBank } from "#lib/banks/markdown.ts"
 
 	import { scale } from "svelte/transition"
 	import { toast } from "svelte-sonner"
-	import { Upload, Code, X } from "lucide-svelte"
-	import { bankQuestionsSchema } from "$lib/banks/banks.dtos"
+	import { Upload, Code, X } from "@lucide/svelte"
+	import { bankQuestionsSchema } from "#lib/banks/banks.dtos.ts"
 	import { createForm, Field, Form, getInput, reset, setInput } from "@formisch/svelte"
-	import { inlineTryAsync } from "$lib/shared/try"
-	import { fileNameWithoutExtension, parseBankMarkdown } from "$lib/banks/markdown"
+	import { inlineTryAsync } from "#lib/shared/try.ts"
+	import { fileNameWithoutExtension, parseBankMarkdown } from "#lib/banks/markdown.ts"
 
-	import CodeBlock from "$lib/shared/components/CodeBlock.svelte"
+	import CodeBlock from "#lib/shared/components/CodeBlock.svelte"
 
 	interface BankUploadModalProps {
 		open: boolean
@@ -165,9 +165,9 @@ La capital de Francia es París desde hace siglos.
 											placeholder="Ej: Guía 1 - Mecánica"
 										/>
 										{#if field.errors?.[0]}
-											<span class="text-sm text-red-700"
-												>{field.errors[0]}</span
-											>
+											<span class="text-sm text-red-700">
+												{field.errors[0]}
+											</span>
 										{/if}
 									</label>
 								{/snippet}
@@ -261,8 +261,8 @@ La capital de Francia es París desde hace siglos.
 					y entre 2 y 5 opciones
 				</li>
 				<li>
-					Texto después de la última opción: justificación opcional que el estudiante
-					ve al revisar sus resultados (soporta Markdown y LaTeX)
+					Texto después de la última opción: justificación opcional que el estudiante ve
+					al revisar sus resultados (soporta Markdown y LaTeX)
 				</li>
 			</ul>
 

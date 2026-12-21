@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { goto } from "$app/navigation"
 	import { resolve } from "$app/paths"
-	import { useQuery } from "$lib/shared/http/tanstack"
-	import { attemptsService } from "$lib/attempts/service"
+	import { useQuery } from "#lib/shared/http/tanstack.ts"
+	import { attemptsService } from "#lib/attempts/service.ts"
 	import {
 		onAttemptNew,
 		onAttemptsSubmit,
 		onAttemptWarning,
-	} from "$lib/shared/socket/attempts.socket"
-	import { GradeValue } from "$lib/shared/value-objects/grade.value"
-	import { DateValue } from "$lib/shared/value-objects/date.value"
+	} from "#lib/shared/socket/attempts.socket.ts"
+	import { GradeValue } from "#lib/shared/value-objects/grade.value.ts"
+	import { DateValue } from "#lib/shared/value-objects/date.value.ts"
 
 	let { data } = $props()
 
@@ -19,19 +19,21 @@
 	}))
 
 	const viewAttempt = (attemptId: string) => {
-		void goto(resolve(`/courses/${data.courseId}/quizzes/${data.quizId}/attempts/${attemptId}`))
+		void goto(resolve(`courses/${data.courseId}/quizzes/${data.quizId}/attempts/${attemptId}`))
 	}
 
 	const warningBadge = (count: number) => {
 		if (count === 0) return "text-zinc-400"
 		if (count <= 2) return "bg-amber-100 text-amber-800"
 		if (count <= 5) return "bg-orange-100 text-orange-800"
+
 		return "bg-red-100 text-red-800"
 	}
 
 	$effect(() => {
 		const unsubSubmit = onAttemptsSubmit((payload) => {
 			if (payload.quizId !== data.quizId) return
+
 			void attemptsQuery.refetch()
 		})
 
@@ -141,23 +143,25 @@
 								class="row-hover table-row cursor-pointer"
 								onclick={() => viewAttempt(attempt.attemptId)}
 							>
-								<td class="px-3 py-2 font-medium text-zinc-900"
-									>{attempt.userName}</td
-								>
-								<td class="px-3 py-2 text-zinc-700"
-									>{DateValue.format(attempt.startedAt)}</td
-								>
-								<td class="px-3 py-2 text-zinc-700"
-									>{DateValue.format(attempt.submittedAt)}</td
-								>
+								<td class="px-3 py-2 font-medium text-zinc-900">
+									{attempt.userName}
+								</td>
+								<td class="px-3 py-2 text-zinc-700">
+									{DateValue.format(attempt.startedAt)}
+								</td>
+								<td class="px-3 py-2 text-zinc-700">
+									{DateValue.format(attempt.submittedAt)}
+								</td>
 								<td class="px-3 py-2 text-zinc-700">
 									{attempt.score !== null ? attempt.score : "-"}
 								</td>
+
 								<td class="px-3 py-2 text-zinc-700">
 									{attempt.grade !== null
 										? GradeValue.format(attempt.grade)
 										: "-"}
 								</td>
+
 								<td class="px-3 py-2">
 									{#if attempt.warningCount > 0}
 										<span

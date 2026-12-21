@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { CertaintyLevel } from "$lib/attempts/dtos"
-	import { CertaintyValue } from "$lib/shared/value-objects/certainty.value"
+	import type { CertaintyLevel } from "#lib/attempts/dtos.ts"
+	import { CertaintyValue } from "#lib/shared/value-objects/certainty.value.ts"
 
 	interface CertaintySelectorProps {
 		selected: CertaintyLevel | null

@@ -2,8 +2,8 @@ import type {
 	CreateQuestionBankInput,
 	QuestionBank,
 	UpdateQuestionBankInput,
-} from "$lib/banks/banks.dtos"
-import { http } from "$lib/shared/http/client"
+} from "#lib/banks/banks.dtos.ts"
+import { http } from "#lib/shared/http/client.ts"
 
 class BanksService {
 	public listByCourse(courseId: string): Promise<QuestionBank[]> {

@@ -2,19 +2,17 @@
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
 	import { resolve } from "$app/paths"
-	import { CircleStop } from "lucide-svelte"
-	import { quizzesService } from "$lib/quizzes/service"
-	import type { Quiz } from "$lib/quizzes/entity"
-	import { Plus, Trash2, Eye, Pencil } from "lucide-svelte"
-	import { useQuery, useMutation, useQueryClient } from "$lib/shared/http/tanstack"
-
-	import EditQuizModal from "$lib/quizzes/components/EditQuizModal.svelte"
-	import CreateQuizModal from "$lib/quizzes/components/CreateQuizModal.svelte"
-	import QuizStatusBadge from "$lib/quizzes/components/QuizStatusBadge.svelte"
-	import ConfirmActionModal from "$lib/shared/components/ConfirmActionModal.svelte"
+	import { CircleStop } from "@lucide/svelte"
+	import { quizzesService } from "#lib/quizzes/service.ts"
+	import type { Quiz } from "#lib/quizzes/entity.ts"
+	import { Plus, Trash2, Eye, Pencil } from "@lucide/svelte"
+	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
+	import EditQuizModal from "#lib/quizzes/components/EditQuizModal.svelte"
+	import CreateQuizModal from "#lib/quizzes/components/CreateQuizModal.svelte"
+	import QuizStatusBadge from "#lib/quizzes/components/QuizStatusBadge.svelte"
+	import ConfirmActionModal from "#lib/shared/components/ConfirmActionModal.svelte"
 
 	let { data } = $props()
-
 	const queryClient = useQueryClient()
 
 	const quizzesQuery = useQuery(() => ({
@@ -56,14 +54,17 @@
 	const copyJoinCode = async (joinCode: string) => {
 		await navigator.clipboard.writeText(joinCode)
 		copiedJoinCode = joinCode
+
 		setTimeout(() => {
 			if (copiedJoinCode === joinCode) copiedJoinCode = null
 		}, 1200)
+
 		toast.success("Código copiado al portapapeles.")
 	}
 
 	const confirmDeleteQuiz = async () => {
 		if (!quizToDelete) return
+
 		await deleteQuizMutation.mutateAsync(quizToDelete.id)
 		quizToDelete = null
 	}
@@ -111,11 +112,11 @@
 						role="button"
 						tabindex="0"
 						onclick={() =>
-							goto(resolve(`/courses/${data.courseId}/quizzes/${quiz.id}/attempts`))}
+							goto(resolve(`courses/${data.courseId}/quizzes/${quiz.id}/attempts`))}
 						onkeydown={(e) => {
 							if (e.key === "Enter")
 								goto(
-									resolve(`/courses/${data.courseId}/quizzes/${quiz.id}/attempts`)
+									resolve(`courses/${data.courseId}/quizzes/${quiz.id}/attempts`)
 								)
 						}}
 					>
@@ -144,7 +145,7 @@
 								class="icon-btn cursor-pointer"
 								title="Ver intentos"
 								href={resolve(
-									`/courses/${data.courseId}/quizzes/${quiz.id}/attempts`
+									`courses/${data.courseId}/quizzes/${quiz.id}/attempts`
 								)}
 								onclick={(e) => e.stopPropagation()}
 							>
@@ -210,7 +211,7 @@
 								onclick={() =>
 									goto(
 										resolve(
-											`/courses/${data.courseId}/quizzes/${quiz.id}/attempts`
+											`courses/${data.courseId}/quizzes/${quiz.id}/attempts`
 										)
 									)}
 							>
@@ -241,11 +242,12 @@
 											title="Ver intentos"
 											onclick={(e) => e.stopPropagation()}
 											href={resolve(
-												`/courses/${data.courseId}/quizzes/${quiz.id}/attempts`
+												`courses/${data.courseId}/quizzes/${quiz.id}/attempts`
 											)}
 										>
-											<Eye size={15} aria-hidden="true" /></a
-										>
+											<Eye size={15} aria-hidden="true" />
+										</a>
+
 										<button
 											class="icon-btn cursor-pointer"
 											title="Editar"
@@ -256,8 +258,8 @@
 											}}
 											disabled={isActionPending}
 										>
-											<Pencil size={15} aria-hidden="true" /></button
-										>
+											<Pencil size={15} aria-hidden="true" />
+										</button>
 										{#if !quiz.resultsPublishedAt}
 											<button
 												class="icon-btn cursor-pointer border-amber-300 text-amber-800 hover:bg-amber-50"
@@ -270,8 +272,8 @@
 												disabled={isActionPending ||
 													!!quiz.resultsPublishedAt}
 											>
-												<CircleStop size={15} aria-hidden="true" /></button
-											>
+												<CircleStop size={15} aria-hidden="true" />
+											</button>
 										{/if}
 										<button
 											class="icon-btn icon-btn-danger cursor-pointer"
@@ -283,8 +285,8 @@
 											}}
 											disabled={isActionPending}
 										>
-											<Trash2 size={15} aria-hidden="true" /></button
-										>
+											<Trash2 size={15} aria-hidden="true" />
+										</button>
 									</div>
 								</td>
 							</tr>

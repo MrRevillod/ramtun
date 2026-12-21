@@ -6,9 +6,9 @@ import type {
 	AttemptWarning,
 	SaveAnswerInput,
 	WarningType,
-} from "$lib/attempts/dtos"
+} from "#lib/attempts/dtos.ts"
 
-import { http } from "$lib/shared/http/client"
+import { http } from "#lib/shared/http/client.ts"
 
 class AttemptsService {
 	public list(courseId: string, quizId: string): Promise<AttemptListItem[]> {

@@ -85,11 +85,7 @@ export type AnswerState = {
 }
 
 export type WarningType =
-	| "context_menu"
-	| "copy_attempt"
-	| "search_attempt"
-	| "screenshot"
-	| "alt_tab"
+	"context_menu" | "copy_attempt" | "search_attempt" | "screenshot" | "alt_tab"
 
 export type AttemptWarning = {
 	id: string

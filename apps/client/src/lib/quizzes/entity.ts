@@ -1,8 +1,8 @@
-import type { CourseDTO } from "$lib/courses/dtos"
+import type { CourseDTO } from "#lib/courses/dtos.ts"
 import type { CertaintyScoreDTO, CertaintyTableDTO, QuizDTO } from "./dtos"
 
-import { DateValue } from "$lib/shared/value-objects/date.value"
-import { QuizKindValue } from "$lib/shared/value-objects/quiz-kind.values"
+import { DateValue } from "#lib/shared/value-objects/date.value.ts"
+import { QuizKindValue } from "#lib/shared/value-objects/quiz-kind.values.ts"
 
 export class Quiz {
 	constructor(

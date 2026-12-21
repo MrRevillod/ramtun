@@ -1,21 +1,20 @@
 <script lang="ts">
-	import { useQuery, useMutation, useQueryClient } from "$lib/shared/http/tanstack"
-	import { FileDown, Pencil, Save, X } from "lucide-svelte"
+	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
+	import { FileDown, Pencil, Save, X } from "@lucide/svelte"
 	import { page } from "$app/state"
 	import { resolve } from "$app/paths"
-	import { courseSections } from "$lib/courses/sections"
+	import { courseSections } from "#lib/courses/sections.ts"
 	import { toast } from "svelte-sonner"
-	import { banksService } from "$lib/banks/banks.service"
-	import { exportBankMarkdown } from "$lib/banks/utils"
-	import BreadcrumbMenu from "$lib/shared/components/BreadcrumbMenu.svelte"
-	import Markdown from "$lib/shared/components/Markdown.svelte"
+	import { banksService } from "#lib/banks/banks.service.ts"
+	import { exportBankMarkdown } from "#lib/banks/utils.ts"
+	import BreadcrumbMenu from "#lib/shared/components/BreadcrumbMenu.svelte"
+	import Markdown from "#lib/shared/components/Markdown.svelte"
 	import BankQuestionsEditor, {
 		type DraftQuestion,
-	} from "$lib/banks/components/BankQuestionsEditor.svelte"
-	import Title from "$lib/shared/components/Title.svelte"
+	} from "#lib/banks/components/BankQuestionsEditor.svelte"
+	import Title from "#lib/shared/components/Title.svelte"
 
 	let { data } = $props()
-
 	const queryClient = useQueryClient()
 
 	const bankQuery = useQuery(() => ({
@@ -48,15 +47,16 @@
 	let editing = $state(false)
 	let draftName = $state("")
 	let draft = $state<DraftQuestion[]>([])
-
 	const correctIndex = (question: { answer_index?: number; answerIndex?: number }) =>
 		question.answer_index ?? question.answerIndex
 
 	const enterEdit = () => {
 		const bank = bankQuery.data
+
 		if (!bank) return
 
 		draftName = bank.name
+
 		draft = bank.questions.map((question) => ({
 			key: crypto.randomUUID(),
 			prompt: question.prompt,
@@ -64,6 +64,7 @@
 			answerIndex: correctIndex(question) ?? 0,
 			justification: question.justification ?? "",
 		}))
+
 		editing = true
 	}
 
@@ -125,10 +126,11 @@
 			>
 				<a
 					class="shrink-0 hover:text-black"
-					href={resolve(`/courses/${data.courseId}/quizzes`)}
+					href={resolve(`courses/${data.courseId}/quizzes`)}
 				>
 					{data.course.name}
 				</a>
+
 				<BreadcrumbMenu
 					label="Cambiar de sección"
 					items={sectionItems}
@@ -136,10 +138,11 @@
 				/>
 				<a
 					class="shrink-0 hover:text-black"
-					href={resolve(`/courses/${data.courseId}/banks`)}
+					href={resolve(`courses/${data.courseId}/banks`)}
 				>
 					Bancos de preguntas
 				</a>
+
 				<BreadcrumbMenu
 					label="Cambiar de banco"
 					items={bankItems}

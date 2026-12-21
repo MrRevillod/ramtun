@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { SubmitEventHandler } from "@formisch/svelte"
-	import type { CreateCourseDTO, CreateCourseDTOSchema } from "$lib/courses/dtos"
+	import type { CreateCourseDTO, CreateCourseDTOSchema } from "#lib/courses/dtos.ts"
 
 	import { toast } from "svelte-sonner"
 	import { fade, scale } from "svelte/transition"
 	import { coursesService } from "../service"
-	import { Plus, RefreshCw, X } from "lucide-svelte"
-	import { createCourseDTOSchema } from "$lib/courses/dtos"
-	import { queryClient, useMutation } from "$lib/shared/http/tanstack"
+	import { Plus, RefreshCw, X } from "@lucide/svelte"
+	import { createCourseDTOSchema } from "#lib/courses/dtos.ts"
+	import { queryClient, useMutation } from "#lib/shared/http/tanstack.ts"
 	import { createForm, Field, Form, reset } from "@formisch/svelte"
 
 	interface CreateCourseModalProps {

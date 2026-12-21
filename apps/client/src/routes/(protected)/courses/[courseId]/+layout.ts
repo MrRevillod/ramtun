@@ -1,6 +1,6 @@
 import { redirect } from "@sveltejs/kit"
-import { coursesService } from "$lib/courses/service"
-import { inlineTryAsync } from "$lib/shared/try"
+import { coursesService } from "#lib/courses/service.ts"
+import { inlineTryAsync } from "#lib/shared/try.ts"
 
 export const load = async ({ params }) => {
 	const [course, err] = await inlineTryAsync(() => coursesService.findOne(params.courseId))

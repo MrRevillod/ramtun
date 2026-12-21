@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { DateValue } from "$lib/shared/value-objects/date.value"
-	import { CircleStop, CircleAlert } from "lucide-svelte"
+	import type { DateValue } from "#lib/shared/value-objects/date.value.ts"
+	import { CircleStop, CircleAlert } from "@lucide/svelte"
 
 	interface QuizStatusBadgeProps {
 		resultsPublishedAt: DateValue | null

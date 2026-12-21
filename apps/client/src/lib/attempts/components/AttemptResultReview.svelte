@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { AttemptResult, CertaintyLevel } from "$lib/attempts/dtos"
+	import type { AttemptResult, CertaintyLevel } from "#lib/attempts/dtos.ts"
 
-	import { DateValue } from "$lib/shared/value-objects/date.value"
-	import { GradeValue } from "$lib/shared/value-objects/grade.value"
-	import Markdown from "$lib/shared/components/Markdown.svelte"
-	import { User, ChartColumn, Check, X, Minus, Trophy } from "lucide-svelte"
+	import { DateValue } from "#lib/shared/value-objects/date.value.ts"
+	import { GradeValue } from "#lib/shared/value-objects/grade.value.ts"
+	import Markdown from "#lib/shared/components/Markdown.svelte"
+	import { User, ChartColumn, Check, X, Minus, Trophy } from "@lucide/svelte"
 
 	let { result }: { result: AttemptResult } = $props()
 
@@ -101,9 +101,9 @@
 						{resultLabels[outcome]}
 						{#if outcome !== "none"}
 							<span class="opacity-50">·</span>
-							<span class="tabular-nums"
-								>{formatSignedPoints(question.awardedPoints)} pt</span
-							>
+							<span class="tabular-nums">
+								{formatSignedPoints(question.awardedPoints)} pt
+							</span>
 						{/if}
 					</span>
 				</div>

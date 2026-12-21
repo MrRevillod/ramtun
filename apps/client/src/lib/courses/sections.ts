@@ -1,4 +1,4 @@
-import { FileText, Library, Users } from "lucide-svelte"
+import { FileText, Library, Users } from "@lucide/svelte"
 
 /** Secciones de un curso: fuente única de las pestañas del curso y del menú del breadcrumb. */
 export const courseSections = (courseId: string) => {
