@@ -64,7 +64,8 @@
 
 <div class="grid gap-4">
 	{#each questions as question, index (question.key)}
-		{@const preview = previewing.has(question.key)}
+		{const preview = $derived(previewing.has(question.key))}
+
 		<article class="panel-surface p-4 sm:p-5">
 			<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
 				<h4 class="m-0 text-[17px] font-medium text-(--ink)">Pregunta {index + 1}</h4>
@@ -119,12 +120,16 @@
 						<h5 class="section-title">Opciones</h5>
 						<ul class="m-0 grid list-none gap-2 p-0">
 							{#each question.options as option, optionIndex (optionIndex)}
-								{@const correct = question.answerIndex === optionIndex}
+								{const correct = $derived(question.answerIndex === optionIndex)}
 								<li
-									class="flex items-center gap-2.5 rounded-[4px] border px-3 py-2 text-[15px]"
-									class:border-(--line)={!correct}
-									class:border-emerald-700={correct}
-									class:bg-emerald-50={correct}
+									class={[
+										"flex items-center gap-2.5 rounded-[4px] border px-3 py-2 text-[15px]",
+										{
+											"border-(--line)": !correct,
+											"border-emerald-700": correct,
+											"bg-emerald-50": correct,
+										},
+									]}
 								>
 									<span class="min-w-0 flex-1">
 										{#if option.trim()}

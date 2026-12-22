@@ -176,7 +176,7 @@
 				</p>
 				<div class="grid gap-2 sm:grid-cols-3">
 					{#each SEVERITY_GROUPS as severity (severity)}
-						{@const Icon = severityIcon(severity)}
+						{const Icon = $derived(severityIcon(severity))}
 						<div class="rounded-sm border border-zinc-200 bg-white p-2.5">
 							<p
 								class="m-0 flex items-center gap-1.5 text-xs font-semibold text-zinc-700"
@@ -202,7 +202,7 @@
 		{:else}
 			<div class="mb-2 grid gap-3 sm:grid-cols-3">
 				{#each SEVERITY_GROUPS as severity (severity)}
-					{@const Icon = severityIcon(severity)}
+					{const Icon = $derived(severityIcon(severity))}
 					<div class="panel-muted p-3">
 						<p class="m-0 flex items-center gap-2 text-xs font-medium text-zinc-700">
 							<Icon size={13} />

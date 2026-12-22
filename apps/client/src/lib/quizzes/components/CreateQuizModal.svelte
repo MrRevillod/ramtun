@@ -163,8 +163,7 @@
 							<span class="text-sm text-zinc-800">Título</span>
 							<input {...field.props} class="input-base" value={field.input ?? ""} />
 							<span
-								class="text-sm text-red-700"
-								class:invisible={!field.errors?.[0]}
+								class={["text-sm text-red-700", { invisible: !field.errors?.[0] }]}
 								aria-live="polite"
 							>
 								{field.errors?.[0] ?? " "}
@@ -187,8 +186,10 @@
 									<option value="certainty">Certeza</option>
 								</select>
 								<span
-									class="text-sm text-red-700"
-									class:invisible={!field.errors?.[0]}
+									class={[
+										"text-sm text-red-700",
+										{ invisible: !field.errors?.[0] },
+									]}
 									aria-live="polite"
 								>
 									{field.errors?.[0] ?? " "}
@@ -210,8 +211,10 @@
 									value={field.input ?? 10}
 								/>
 								<span
-									class="text-sm text-red-700"
-									class:invisible={!field.errors?.[0]}
+									class={[
+										"text-sm text-red-700",
+										{ invisible: !field.errors?.[0] },
+									]}
 									aria-live="polite"
 								>
 									{field.errors?.[0] ?? " "}
@@ -233,8 +236,10 @@
 									value={field.input ?? ""}
 								/>
 								<span
-									class="text-sm text-red-700"
-									class:invisible={!field.errors?.[0]}
+									class={[
+										"text-sm text-red-700",
+										{ invisible: !field.errors?.[0] },
+									]}
 									aria-live="polite"
 								>
 									{field.errors?.[0] ?? " "}
@@ -256,8 +261,10 @@
 									value={field.input ?? 30}
 								/>
 								<span
-									class="text-sm text-red-700"
-									class:invisible={!field.errors?.[0]}
+									class={[
+										"text-sm text-red-700",
+										{ invisible: !field.errors?.[0] },
+									]}
 									aria-live="polite"
 								>
 									{field.errors?.[0] ?? " "}

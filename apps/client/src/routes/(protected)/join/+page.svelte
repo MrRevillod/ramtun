@@ -52,8 +52,10 @@
 									placeholder="Ingrese un código del cuestionario. Ej: ABC1234"
 								/>
 								<span
-									class="text-sm text-red-700"
-									class:invisible={!field.errors?.[0]}
+									class={[
+										"text-sm text-red-700",
+										{ invisible: !field.errors?.[0] },
+									]}
 									aria-live="polite"
 								>
 									{field.errors?.[0] ?? " "}

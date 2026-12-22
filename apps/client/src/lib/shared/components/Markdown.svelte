@@ -7,7 +7,10 @@
 	const html = $derived(inline ? renderMarkdownInline(content) : renderMarkdown(content))
 </script>
 
-<svelte:element this={inline ? "span" : "div"} class="markdown-body" class:markdown-inline={inline}>
+<svelte:element
+	this={inline ? "span" : "div"}
+	class={["markdown-body", { "markdown-inline": inline }]}
+>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- HTML is sanitized with DOMPurify before rendering -->
 	{@html html}
 </svelte:element>

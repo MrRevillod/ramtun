@@ -42,7 +42,7 @@
 			type="button"
 			onclick={() => (open = !open)}
 		>
-			<span class="text-sm" class:text-zinc-400={!selectedCount}>
+			<span class={["text-sm", { "text-zinc-400": !selectedCount }]}>
 				{selectedCount
 					? `${selectedCount} banco${selectedCount !== 1 ? "s" : ""} seleccionado${selectedCount !== 1 ? "s" : ""}`
 					: "Seleccionar bancos"}

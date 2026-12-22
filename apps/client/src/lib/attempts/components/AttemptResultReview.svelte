@@ -77,7 +77,7 @@
 
 	<div class="min-h-0 space-y-4 overflow-auto pr-1">
 		{#each result.questions as question, index (question.questionId)}
-			{@const outcome = resultOf(question)}
+			{const outcome = $derived(resultOf(question))}
 			<article class="panel-surface p-4 sm:p-5">
 				<div
 					class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3"
@@ -110,9 +110,9 @@
 
 				<div class="mt-4 grid gap-1.5">
 					{#each question.options as option, optionIndex (`${question.questionId}-${optionIndex}`)}
-						{@const isCorrect = optionIndex === question.correctAnswerIndex}
-						{@const isSelected = optionIndex === question.answerIndex}
-						{@const isWrong = isSelected && !isCorrect}
+						{const isCorrect = $derived(optionIndex === question.correctAnswerIndex)}
+						{const isSelected = $derived(optionIndex === question.answerIndex)}
+						{const isWrong = $derived(isSelected && !isCorrect)}
 						<div
 							class={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm border px-3 py-2.5 sm:flex-nowrap ${
 								isCorrect
@@ -169,8 +169,8 @@
 				{/if}
 
 				{#if question.certaintyLevel}
-					{@const filled = certaintyLevels.findIndex(
-						(item) => item.level === question.certaintyLevel
+					{const filled = $derived(
+						certaintyLevels.findIndex((item) => item.level === question.certaintyLevel)
 					)}
 					<div
 						class="mt-4 flex items-center gap-2.5 border-t border-zinc-200 pt-4 text-sm text-zinc-600"

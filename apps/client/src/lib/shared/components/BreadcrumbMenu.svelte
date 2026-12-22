@@ -52,8 +52,10 @@
 			{#each items as item (item.href)}
 				<li>
 					<a
-						class="row-hover flex items-center justify-between gap-2 rounded-[4px] px-2.5 py-2 text-sm text-zinc-800 hover:text-black"
-						class:font-medium={item.current}
+						class={[
+							"row-hover flex items-center justify-between gap-2 rounded-[4px] px-2.5 py-2 text-sm text-zinc-800 hover:text-black",
+							{ "font-medium": item.current },
+						]}
 						href={item.href}
 						aria-current={item.current ? "page" : undefined}
 						onclick={() => (open = false)}
