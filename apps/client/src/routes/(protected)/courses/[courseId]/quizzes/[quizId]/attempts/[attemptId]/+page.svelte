@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { ArrowLeft, FileText, Shield } from "@lucide/svelte"
-	import { AlertTriangle, AlertOctagon, ShieldOff, Info } from "@lucide/svelte"
+	import {
+		TriangleExclamationPoint,
+		OctagonExclamationPoint,
+		ShieldOff,
+		Info,
+	} from "@lucide/svelte"
 	import { useQuery } from "#lib/shared/http/tanstack.ts"
 	import { resolve } from "$app/paths"
 	import { attemptsService } from "#lib/attempts/service.ts"
@@ -64,9 +69,9 @@
 	const severityIcon = (severity: SeverityLevel) => {
 		switch (severity) {
 			case "leve":
-				return AlertTriangle
+				return TriangleExclamationPoint
 			case "moderada":
-				return AlertOctagon
+				return OctagonExclamationPoint
 			case "grave":
 				return ShieldOff
 		}

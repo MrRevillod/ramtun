@@ -4,7 +4,7 @@
 	import { toast } from "svelte-sonner"
 	import { authStore } from "#lib/auth/store.svelte.ts"
 	import { RoleValue } from "#lib/shared/value-objects/role.value.ts"
-	import { Plus, Trash2 } from "@lucide/svelte"
+	import { Plus, Trash } from "@lucide/svelte"
 	import { coursesService } from "#lib/courses/service.ts"
 	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
 
@@ -90,7 +90,7 @@
 									memberToRemove = member
 								}}
 							>
-								<Trash2 size={15} aria-hidden="true" />
+								<Trash size={15} aria-hidden="true" />
 							</button>
 						{/if}
 					</div>
@@ -127,7 +127,7 @@
 												memberToRemove = member
 											}}
 										>
-											<Trash2 size={15} aria-hidden="true" />
+											<Trash size={15} aria-hidden="true" />
 										</button>
 									{/if}
 								</td>

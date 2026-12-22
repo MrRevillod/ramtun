@@ -4,7 +4,7 @@
 	import { toast } from "svelte-sonner"
 	import { resolve } from "$app/paths"
 	import { DateValue } from "#lib/shared/value-objects/date.value.ts"
-	import { Download, Plus, Trash2 } from "@lucide/svelte"
+	import { Download, Plus, Trash } from "@lucide/svelte"
 	import { banksService } from "#lib/banks/banks.service.ts"
 	import { exportBankMarkdown } from "#lib/banks/utils.ts"
 	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
@@ -124,7 +124,7 @@
 								}}
 								disabled={deleteBankMutation.isPending}
 							>
-								<Trash2 size={15} aria-hidden="true" />
+								<Trash size={15} aria-hidden="true" />
 							</button>
 						</div>
 					</div>
@@ -175,7 +175,7 @@
 											}}
 											disabled={deleteBankMutation.isPending}
 										>
-											<Trash2 size={15} aria-hidden="true" />
+											<Trash size={15} aria-hidden="true" />
 										</button>
 									</div>
 								</td>

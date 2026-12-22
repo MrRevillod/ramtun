@@ -5,7 +5,7 @@
 	import { CircleStop } from "@lucide/svelte"
 	import { quizzesService } from "#lib/quizzes/service.ts"
 	import type { Quiz } from "#lib/quizzes/entity.ts"
-	import { Plus, Trash2, Eye, Pencil } from "@lucide/svelte"
+	import { Plus, Trash, Eye, Pencil } from "@lucide/svelte"
 	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
 	import EditQuizModal from "#lib/quizzes/components/EditQuizModal.svelte"
 	import CreateQuizModal from "#lib/quizzes/components/CreateQuizModal.svelte"
@@ -187,7 +187,7 @@
 								}}
 								disabled={isActionPending}
 							>
-								<Trash2 size={15} aria-hidden="true" />
+								<Trash size={15} aria-hidden="true" />
 							</button>
 						</div>
 					</div>
@@ -285,7 +285,7 @@
 											}}
 											disabled={isActionPending}
 										>
-											<Trash2 size={15} aria-hidden="true" />
+											<Trash size={15} aria-hidden="true" />
 										</button>
 									</div>
 								</td>

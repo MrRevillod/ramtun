@@ -17,7 +17,7 @@
 </script>
 
 <script lang="ts">
-	import { Plus, Trash2 } from "@lucide/svelte"
+	import { Plus, Trash } from "@lucide/svelte"
 	import { SvelteSet } from "svelte/reactivity"
 	import {
 		MAX_OPTIONS_PER_QUESTION,
@@ -100,7 +100,7 @@
 						onclick={() => removeQuestion(index)}
 						disabled={disabled || questions.length <= 1}
 					>
-						<Trash2 size={16} aria-hidden="true" />
+						<Trash size={16} aria-hidden="true" />
 					</button>
 				</div>
 			</div>
@@ -210,7 +210,7 @@
 									disabled={disabled ||
 										question.options.length <= MIN_OPTIONS_PER_QUESTION}
 								>
-									<Trash2 size={16} aria-hidden="true" />
+									<Trash size={16} aria-hidden="true" />
 								</button>
 							</div>
 						{/each}

@@ -4,7 +4,7 @@
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
 	import { authStore } from "#lib/auth/store.svelte.ts"
-	import { Plus, Users, Trash2 } from "@lucide/svelte"
+	import { Plus, Users, Trash } from "@lucide/svelte"
 	import { coursesService } from "#lib/courses/service.ts"
 	import { useQuery, useMutation, useQueryClient } from "#lib/shared/http/tanstack.ts"
 
@@ -105,7 +105,7 @@
 								}}
 								disabled={deleteCourseMutation.isPending}
 							>
-								<Trash2 size={15} aria-hidden="true" />
+								<Trash size={15} aria-hidden="true" />
 							</button>
 						{/if}
 					</div>
@@ -151,7 +151,7 @@
 													courseToDelete = course
 												}}
 											>
-												<Trash2 size={15} aria-hidden="true" />
+												<Trash size={15} aria-hidden="true" />
 											</button>
 										</div>
 									</td>
