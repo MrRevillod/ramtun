@@ -98,29 +98,6 @@ services:
     networks:
       - ramtun-network
 
-  ldap:
-    container_name: ramtun-ldap
-    image: ghcr.io/inf-uct/ldap:latest
-    ports:
-      - "389:389"
-    volumes:
-      - ./config/seeds/ldap/users.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/30-users.ldif
-    command: "--copy-service"
-    networks:
-      - ramtun-network
-
-  ldap-ui:
-    image: dnknth/ldap-ui:latest
-    ports:
-      - "8080:5000"
-    networks:
-      - ramtun-network
-    environment:
-      LDAP_URL: "ldap://ldap/"
-      BASE_DN: "dc=inf,dc=uct,dc=cl"
-      BIND_DN: "cn=admin,dc=inf,dc=uct,dc=cl"
-      BIND_PASSWORD: "${LDAP_ADMIN_PASSWORD}"
-
 networks:
   ramtun-network:
     driver: bridge

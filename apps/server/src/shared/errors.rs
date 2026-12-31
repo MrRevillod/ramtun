@@ -1,6 +1,6 @@
 use crate::{
-	attempts::AttemptError, auth::AuthError, authz::AuthzError, banks::QuestionBankError,
-	courses::CoursesError, quizzes::QuizError, users::UsersError,
+	attempts::AttemptError, authz::AuthzError, banks::QuestionBankError, courses::CoursesError,
+	quizzes::QuizError, users::UsersError,
 };
 
 use sqlx::Error as SqlxError;
@@ -27,10 +27,6 @@ pub enum AppError {
 	#[http(transparent)]
 	#[error(transparent)]
 	QuestionBank(#[from] QuestionBankError),
-
-	#[http(transparent)]
-	#[error(transparent)]
-	Auth(#[from] AuthError),
 
 	#[http(transparent)]
 	#[error(transparent)]

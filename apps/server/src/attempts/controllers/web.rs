@@ -64,33 +64,13 @@ impl AttemptsController {
 	}
 
 	#[get("/me/active-attempt")]
-	async fn get_active_attempt(&self, req: Request) -> WebResult {
-		let claims = req.claims().ok_or_else(JsonResponse::Unauthorized)?;
-
-		let Some(attempt) = self.attempts.get_active_attempt(&claims.user_id).await? else {
-			return Err(JsonResponse::NotFound());
-		};
-
-		let cookie = self
-			.cookie_manager
-			.build_active_attempt_cookie(&attempt.attempt_id.to_string(), attempt.expires_at)?;
-
-		req.cookies()?.add(cookie);
-
-		Ok(JsonResponse::Ok().data(attempt))
+	async fn get_active_attempt(&self, _req: Request) -> WebResult {
+		todo!("reemplazar claims por req.user()")
 	}
 
 	#[get("/{attemptId}")]
-	async fn get_attempt(&self, req: Request) -> WebResult {
-		let attempt_id = req.param::<AttemptId>("attemptId")?;
-		let claims = req.claims().ok_or_else(JsonResponse::Unauthorized)?;
-
-		let view = self
-			.attempts
-			.get_attempt_view(attempt_id, claims.user_id)
-			.await?;
-
-		Ok(JsonResponse::Ok().data(view))
+	async fn get_attempt(&self, _req: Request) -> WebResult {
+		todo!("reemplazar claims por req.user()")
 	}
 
 	#[put("/{attemptId}/answers/{questionId}")]

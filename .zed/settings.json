@@ -40,7 +40,14 @@
 			"formatter": "prettier",
 		},
 		"TOML": {
-			"formatter": "language_server",
+			"formatter": {
+				"language_server": {
+					"name": "tombi",
+				},
+			},
+			"language_servers": [
+				"tombi"
+			]
 		},
 		"Svelte": {
 			"formatter": "prettier",

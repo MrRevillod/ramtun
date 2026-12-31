@@ -8,16 +8,21 @@ license = "MIT"
 name = "server"
 path = "src/main.rs"
 
-[[bin]]
-name = "seeder"
-path = "bin/seeder.rs"
-
 [dependencies]
-sword = { version = "0.7.0", features = ["socketio", "web", "web-validator"] }
+# sword = { version = "0.7.0", features = ["socketio", "web", "web-validator"] }
+sword = {
+    git = "https://github.com/sword-web/sword",
+    branch = "main",
+    features = [
+        "socketio",
+        "web",
+        "web-validator",
+    ]
+}
+
 tokio = { version = "1.52.3", features = ["full"] }
 
 chrono = { version = "0.4.42", features = ["serde"] }
-jsonwebtoken = { version = "10.2.0", features = ["rust_crypto"] }
 uuid = { version = "1.19.0", features = ["serde", "v4"] }
 
 serde = { version = "1.0.228", features = ["derive"] }
@@ -28,12 +33,9 @@ sqlx = { version = "0.8.6", features = ["chrono", "macros", "postgres", "runtime
 
 tracing = "0.1.44"
 
-ldap3 = { version = "0.12.1", features = ["tls"] }
 thiserror = "2.0.17"
 
-bcrypt = "0.19.2"
 bon = "3.9.1"
 futures = "0.3.32"
 rand = "0.10.0"
-sha2 = "0.10.9"
 time = "0.3.47"

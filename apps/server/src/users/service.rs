@@ -1,4 +1,4 @@
-use crate::shared::{AppResult, Hasher};
+use crate::shared::AppResult;
 use crate::users::*;
 
 use std::sync::Arc;
@@ -8,7 +8,6 @@ use sword::prelude::*;
 pub struct UsersService {
 	policy: Arc<UserPolicy>,
 	users: Arc<UserRepository>,
-	hasher: Arc<Hasher>,
 }
 
 impl UsersService {

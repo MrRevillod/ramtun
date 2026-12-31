@@ -41,19 +41,3 @@ spec:
                   key: password
             - name: POSTGRES_DB
               value: ramtun
-            - name: JWT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: ramtun-secret
-                  key: jwt-secret
-            - name: LDAP_URL
-              value: ldap://ldap.ldap.svc.cluster.local:389
-            - name: LDAP_BASE_DN
-              value: dc=inf,dc=uct,dc=cl
-            - name: LDAP_ADMIN_USER
-              value: cn=admin
-            - name: LDAP_ADMIN_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: ramtun-secret
-                  key: ldap-admin-password

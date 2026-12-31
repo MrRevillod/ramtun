@@ -1,6 +1,5 @@
-use crate::auth::{AuthConfig, SessionCheck};
+use crate::auth::SessionCheck;
 use crate::authz::{AuthzAction, AuthzGuard};
-use crate::shared::RequestExt;
 use crate::users::*;
 
 use std::sync::Arc;
@@ -10,18 +9,14 @@ use sword::web::*;
 #[controller(kind = Controller::Web, path = "/users")]
 pub struct UsersController {
 	users: Arc<UsersService>,
-	auth_config: AuthConfig,
 }
 
 impl UsersController {
 	#[get("/me")]
 	#[interceptor(SessionCheck)]
 	#[doc = "Get the current authenticated user's information"]
-	pub async fn get_me(&self, req: Request) -> WebResult<UserView> {
-		let claims = req.claims().ok_or_else(JsonResponse::Unauthorized)?;
-		let user = self.users.find_by_id(&claims.user_id).await?;
-
-		Ok(user)
+	pub async fn get_me(&self, _req: Request) -> WebResult {
+		todo!("devolver UserView desde req.user()")
 	}
 
 	#[get("/")]
